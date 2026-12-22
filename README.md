@@ -35,7 +35,6 @@ The project is also designed to serve as a reusable foundation for future system
 - Maintain contextual information through a memory layer.
 - Support visual analysis through a dedicated vision module.
 - Make it possible to expand the system without rewriting its central runtime.
-- Establish a foundation for future machine-learning and neural-network research.
 
 ## Core concepts
 
@@ -54,52 +53,7 @@ The project is also designed to serve as a reusable foundation for future system
 
 Electron-tree follows a modular architecture. The main runtime coordinates the components but does not need to contain the implementation of every capability.
 
-```text
-Electron-tree/
-│
-├── actions/
-│   ├── files/
-│   │   └── file_controller.py
-│   │
-│   ├── system/
-│   │   ├── open_app.py
-│   │   ├── computer_settings.py
-│   │   ├── computer_control.py
-│   │   └── desktop.py
-│   │
-│   ├── vision/
-│   │   └── screen_processor.py
-│   │
-│   └── web/
-│       └── browser_control.py
-│
-├── config/
-│   └── api_keys.json
-│
-├── core/
-│   └── prompt.txt
-│
-├── gui/
-│   └── ...
-│
-├── memory/
-│   ├── memory_manager.py
-│   └── ...
-│
-├── models/
-│   └── ...
-│
-├── providers/
-│   └── ...
-│
-├── tools/
-│   └── ...
-│
-├── ui.py
-├── main.py
-├── face.png
-└── README.md
-```
+[![Architecture diagram of cybiskauan/electron-tree](https://gitdiagram.com/cybiskauan/electron-tree/diagram.png)](https://gitdiagram.com/cybiskauan/electron-tree?utm_source=readme&utm_medium=picture)
 
 *The tree above represents the intended organization. Some directories may still be under construction or may differ between development branches.*
 
@@ -180,117 +134,6 @@ The graphical interface provides the operator with a visible control surface.
 Its responsibilities include presenting the assistant's state, showing interaction logs, and exposing basic controls such as muting.
 
 The interface is separate from the reasoning provider. This makes it possible to evolve the visual identity without rewriting the model integration.
-
----
-
-## Neural-network research direction
-
-Neural networks are an important research direction for Electron-tree. The long-term objective is to understand how specialized models could complement the general-purpose language model and improve selected capabilities.
-
-**This section describes the planned research architecture. It does not claim that Electron-tree currently trains or runs its own neural networks.**
-
-### Proposed model architecture
-
-A future version may use a collection of specialized neural components instead of relying on one model for every type of task.
-
-```mermaid
-flowchart TD
-    A[Operator input] --> B[Input processing]
-    B --> C[Central orchestration]
-    C --> D[Language model]
-    C --> E[Memory retrieval]
-    C --> F[Tool selection]
-    C --> G[Optional specialized models]
-    G --> H[Vision model]
-    G --> I[Intent classifier]
-    G --> J[Audio processing]
-    D --> K[Response and action plan]
-    E --> K
-    F --> L[Action modules]
-    H --> K
-    I --> F
-    J --> D
-    L --> M[Execution result]
-    M --> C
-    K --> N[Operator response]
-```
-
-### Potential specialized networks
-
-| Research component | Possible purpose | Status |
-|---|---|---|
-| Intent classifier | Classify requests before tool selection | Planned |
-| Vision model | Extract useful information from visual input | Research direction; current vision depends on its configured provider |
-| Speech processing | Improve audio input and output workflows | Current audio interaction uses the live model integration |
-| Memory ranking model | Rank relevant memories by context | Planned |
-| Anomaly detection | Identify unusual system behavior | Future research |
-| Task routing model | Select the most appropriate subsystem | Planned |
-
-These components should be introduced only when they solve a measurable problem. A specialized model is not automatically better than a reliable existing provider.
-
-### Training and evaluation pipeline
-
-The proposed training workflow is divided into controlled stages:
-
-1. **Data collection** — assemble task examples that are relevant to a specific capability.
-2. **Data cleaning** — remove duplicates, malformed samples, and sensitive information that should not be included.
-3. **Annotation** — assign labels or expected outputs to examples.
-4. **Dataset separation** — create training, validation, and test partitions.
-5. **Baseline evaluation** — measure the existing implementation before training.
-6. **Model training or fine-tuning** — experiment with an appropriate architecture and dataset.
-7. **Validation** — compare results against the baseline and check for overfitting.
-8. **Integration** — expose the model through a provider or dedicated module.
-9. **Monitoring** — track latency, resource consumption, errors, and quality after integration.
-
-### Training metrics
-
-Potential evaluation metrics depend on the model's task:
-
-- **Accuracy:** proportion of correct classifications.
-- **Precision:** proportion of positive predictions that are correct.
-- **Recall:** proportion of relevant examples successfully identified.
-- **F1-score:** balance between precision and recall.
-- **Loss:** optimization objective measured during training.
-- **Latency:** time required to produce an output.
-- **Resource usage:** memory and compute requirements.
-
-For generative systems, evaluation should also include task completion, factual consistency, tool-selection quality, and human review. A low training loss alone does not demonstrate that an assistant is useful or reliable.
-
-### Model lifecycle
-
-A future model-management layer may organize artifacts by capability and version:
-
-```text
-models/
-├── intent/
-│   ├── dataset/
-│   ├── checkpoints/
-│   └── evaluations/
-│
-├── vision/
-│   ├── experiments/
-│   └── checkpoints/
-│
-├── memory/
-│   └── ranking/
-│
-└── registry/
-    └── model_versions.json
-```
-
-This is a proposed layout, not a claim that these trained models or datasets are already included.
-
-### Hardware strategy
-
-Training large neural networks locally can require substantial GPU memory and processing power. Electron-tree should therefore support a pragmatic approach:
-
-- Use hosted APIs for demanding general-purpose inference.
-- Prefer compact local models for narrowly defined tasks when practical.
-- Use cloud notebooks or remote compute for training experiments.
-- Quantize or optimize models when local inference is required.
-- Measure performance on the target machine before making a model part of the default runtime.
-
-The objective is not to run the largest possible model. It is to select the smallest reliable component that solves the intended task.
 
 ---
 
@@ -492,11 +335,6 @@ The following items represent development directions, not necessarily completed 
 - [ ] Add provider abstraction and model selection
 - [ ] Improve memory retrieval and context ranking
 - [ ] Add permission levels for sensitive actions
-- [ ] Create a model registry
-- [ ] Research compact intent-classification networks
-- [ ] Build a reproducible dataset and evaluation pipeline
-- [ ] Run controlled fine-tuning experiments
-- [ ] Evaluate optional local inference
 
 ---
 
@@ -506,7 +344,7 @@ Electron-tree is an experimental project under active development.
 
 The current focus is establishing a stable, modular assistant foundation: live interaction, tool orchestration, computer actions, visual input, memory, and a clean separation between the core and its capabilities.
 
-Neural-network training, specialized model orchestration, and a complete model lifecycle are research and development goals. They should be considered experimental until their implementations, datasets, and evaluation results are available in the repository.
+Specialized model orchestration and advanced model lifecycle features remain future development goals until their implementations and evaluation results are available in the repository.
 
 ## Philosophy
 
@@ -514,7 +352,7 @@ Electron-tree is built around a simple idea:
 
 **An intelligent system should not be defined by how many features it claims to have, but by how well its components work together.**
 
-The core provides coordination. The modules provide capabilities. The models provide specialized intelligence. The operator remains in control.
+The core provides coordination. The modules provide capabilities. The operator remains in control.
 
 ---
 
