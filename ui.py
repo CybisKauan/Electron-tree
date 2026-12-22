@@ -46,27 +46,27 @@ _OS = platform.system()  # "Windows" | "Darwin" | "Linux"
 
 
 class C:
-    BG        = "#fffaf5"
-    PANEL     = "#ffffff"
-    PANEL2    = "#fff3e8"
-    BORDER    = "#f4d2b8"
-    BORDER_B  = "#e99a62"
-    BORDER_A  = "#f0b78f"
-    PRI       = "#f07824"
-    PRI_DIM   = "#c85b12"
-    PRI_GHO   = "#ffeadb"
-    ACC       = "#f07824"
-    ACC2      = "#e66b16"
-    GREEN     = "#f07824"
-    GREEN_D   = "#c85b12"
-    RED       = "#d96520"
-    MUTED_C   = "#b94e0b"
-    TEXT      = "#7a3510"
-    TEXT_DIM  = "#a65a2b"
-    TEXT_MED  = "#995022"
-    WHITE     = "#4a2411"
-    DARK      = "#fff6ef"
-    BAR_BG    = "#f8e2d2"
+    BG        = "#090d14"
+    PANEL     = "#111925"
+    PANEL2    = "#172231"
+    BORDER    = "#263548"
+    BORDER_B  = "#52677d"
+    BORDER_A  = "#34485d"
+    PRI       = "#f59e0b"
+    PRI_DIM   = "#c47a08"
+    PRI_GHO   = "#3a2b16"
+    ACC       = "#f59e0b"
+    ACC2      = "#d97706"
+    GREEN     = "#35c98a"
+    GREEN_D   = "#1f9d6a"
+    RED       = "#ef6262"
+    MUTED_C   = "#ef6262"
+    TEXT      = "#e7edf5"
+    TEXT_DIM  = "#8292a6"
+    TEXT_MED  = "#b0bdcc"
+    WHITE     = "#f8fafc"
+    DARK      = "#0d1420"
+    BAR_BG    = "#263548"
 
 
 def qcol(h: str, a: int = 255) -> QColor:
@@ -571,12 +571,12 @@ class LogWidget(QTextEdit):
             QTimer.singleShot(20, self._next)
 
 _FILE_ICONS = {
-    "image":   ("🖼", "#f07824"), "video":   ("🎬", "#f07824"),
-    "audio":   ("🎵", "#f07824"), "pdf":     ("📄", "#f07824"),
-    "word":    ("📝", "#f07824"), "excel":   ("📊", "#f07824"),
-    "code":    ("💻", "#f07824"), "archive": ("📦", "#f07824"),
-    "pptx":    ("📊", "#f07824"), "text":    ("📃", "#f07824"),
-    "data":    ("🔧", "#f07824"), "unknown": ("📎", "#f07824"),
+    "image":   ("🖼", "#f59e0b"), "video":   ("🎬", "#f59e0b"),
+    "audio":   ("🎵", "#f59e0b"), "pdf":     ("📄", "#f59e0b"),
+    "word":    ("📝", "#f59e0b"), "excel":   ("📊", "#f59e0b"),
+    "code":    ("💻", "#f59e0b"), "archive": ("📦", "#f59e0b"),
+    "pptx":    ("📊", "#f59e0b"), "text":    ("📃", "#f59e0b"),
+    "data":    ("🔧", "#f59e0b"), "unknown": ("📎", "#f59e0b"),
 }
 _EXT_TO_CAT = {
     **dict.fromkeys(["jpg","jpeg","png","gif","webp","bmp","tiff","svg","ico"], "image"),
@@ -695,7 +695,7 @@ class _DropCanvas(QWidget):
         pad  = 6
         rect = QRectF(pad, pad, W - pad * 2, H - pad * 2)
 
-        bg_col = qcol("#ffeadb" if z._drag_over else ("#fff3e8" if z._hovering else C.PANEL))
+        bg_col = qcol("#3a2b16" if z._drag_over else ("#172231" if z._hovering else C.PANEL))
         p.setBrush(QBrush(bg_col)); p.setPen(Qt.PenStyle.NoPen)
         p.drawRoundedRect(rect, 6, 6)
 
@@ -834,7 +834,7 @@ class SetupOverlay(QWidget):
         self._key_input.setFixedHeight(32)
         self._key_input.setStyleSheet(f"""
             QLineEdit {{
-                background: #fff6ef; color: {C.TEXT};
+                background: #111925; color: {C.TEXT};
                 border: 1px solid {C.BORDER}; border-radius: 3px; padding: 4px 8px;
             }}
             QLineEdit:focus {{ border: 1px solid {C.PRI}; }}
@@ -851,7 +851,7 @@ class SetupOverlay(QWidget):
         self._or_input.setFixedHeight(32)
         self._or_input.setStyleSheet(f"""
             QLineEdit {{
-                background: #fff6ef; color: {C.TEXT};
+                background: #111925; color: {C.TEXT};
                 border: 1px solid {C.BORDER}; border-radius: 3px; padding: 4px 8px;
             }}
             QLineEdit:focus {{ border: 1px solid {C.ACC2}; }}
@@ -915,7 +915,7 @@ class SetupOverlay(QWidget):
             else:
                 btn.setStyleSheet(f"""
                     QPushButton {{
-                        background: #fff6ef; color: {C.TEXT_DIM};
+                        background: #111925; color: {C.TEXT_DIM};
                         border: 1px solid {C.BORDER}; border-radius: 3px;
                     }}
                     QPushButton:hover {{ color: {C.TEXT}; border: 1px solid {C.BORDER_B}; }}
@@ -1144,7 +1144,7 @@ class MainWindow(QMainWindow):
         self._bar_mem = MetricBar("MEM", C.ACC2)
         self._bar_net = MetricBar("NET", C.GREEN)
         self._bar_gpu = MetricBar("GPU", C.ACC)
-        self._bar_tmp = MetricBar("TMP", "#f07824")
+        self._bar_tmp = MetricBar("TMP", "#f59e0b")
 
         for bar in [self._bar_cpu, self._bar_mem, self._bar_net,
                     self._bar_gpu, self._bar_tmp]:
@@ -1268,7 +1268,7 @@ class MainWindow(QMainWindow):
         self._input.setFixedHeight(30)
         self._input.setStyleSheet(f"""
             QLineEdit {{
-                background: #fff6ef; color: {C.WHITE};
+                background: #111925; color: {C.WHITE};
                 border: 1px solid {C.BORDER}; border-radius: 3px; padding: 3px 7px;
             }}
             QLineEdit:focus {{ border: 1px solid {C.PRI}; }}
@@ -1342,7 +1342,7 @@ class MainWindow(QMainWindow):
             self._mute_btn.setText("🔇  MICROFONE SILENCIADO")
             self._mute_btn.setStyleSheet(f"""
                 QPushButton {{
-                    background: #fff0e5; color: {C.MUTED_C};
+                    background: #2b1d22; color: {C.MUTED_C};
                     border: 1px solid {C.MUTED_C}; border-radius: 3px;
                 }}
             """)
@@ -1350,10 +1350,10 @@ class MainWindow(QMainWindow):
             self._mute_btn.setText("🎙  MICROFONE ATIVO")
             self._mute_btn.setStyleSheet(f"""
                 QPushButton {{
-                    background: #fff3e8; color: {C.GREEN};
+                    background: #172231; color: {C.GREEN};
                     border: 1px solid {C.GREEN}; border-radius: 3px;
                 }}
-                QPushButton:hover {{ background: #ffe6d4; }}
+                QPushButton:hover {{ background: #263548; }}
             """)
 
     def _send(self):
